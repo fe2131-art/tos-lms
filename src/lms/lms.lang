@@ -1,0 +1,140 @@
+# ============================================================
+# Multilingual file for the LMS TOS 7 Docker
+# application. File name MUST be: lms.lang
+# 26 languages per guide 8.5.1. Sections not translated are
+# filled with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# The display name "LMS Lightweight Music Server" is used so it
+# is not confused with the unrelated Logitech Media Server
+# (LogitechMediaServer) on the TerraMaster Community Place.
+# ============================================================
+
+[zh-cn]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server 是运行在 TerraMaster NAS 单个容器中的自托管音乐流媒体服务器，Web 界面和 Subsonic/OpenSubsonic API 位于端口 19137（容器内 5082）。基于官方 epoupon/lms Docker Hub 镜像打包且未改动（3.84.0；GPL-3.0）。没有外部数据库：内嵌 SQLite 数据库、设置和缓存保存在此 NAS 的应用数据文件夹中，请将音乐文件放入其 music 子文件夹，在管理界面将 /music 添加为曲库并启动扫描，然后连接任意 Subsonic 客户端。首次启动会显示设置向导，由你创建管理员账户；第一个创建的用户即为管理员，没有默认密码，只有管理员可以创建其他用户，演示账户处于关闭状态。流量为未加密 HTTP，仅限可信局域网，切勿暴露到互联网。点唱机模式（在 NAS 本机播放音频）在此容器中不可用，因为没有连接音频设备。首次下载约 39 MB。"
+
+[zh-hk]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server 是運行在 TerraMaster NAS 單個容器中的自架音樂串流伺服器，Web 介面和 Subsonic/OpenSubsonic API 位於連接埠 19137（容器內 5082）。基於官方 epoupon/lms Docker Hub 映像打包且未改動（3.84.0；GPL-3.0）。沒有外部資料庫：內嵌 SQLite 資料庫、設定和快取保存在此 NAS 的應用資料資料夾中，請將音樂檔案放入其 music 子資料夾，在管理介面將 /music 加入為音樂庫並啟動掃描，然後連接任意 Subsonic 用戶端。首次啟動會顯示設定精靈，由你建立管理員帳戶；第一個建立的使用者即為管理員，沒有預設密碼，只有管理員可以建立其他使用者，示範帳戶處於關閉狀態。流量為未加密 HTTP，僅限可信區域網絡，切勿暴露到互聯網。點唱機模式（在 NAS 本機播放音訊）在此容器中不可用，因為沒有連接音訊裝置。首次下載約 39 MB。"
+
+[en-us]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[ko-kr]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server는 TerraMaster NAS의 단일 컨테이너에서 실행되는 셀프호스팅 음악 스트리밍 서버로 웹 UI와 Subsonic/OpenSubsonic API는 포트 19137(컨테이너 내 5082)에 있습니다. 공식 epoupon/lms Docker Hub 이미지를 수정 없이 패키징했습니다(3.84.0, GPL-3.0). 외부 데이터베이스가 없습니다: 내장 SQLite 데이터베이스, 설정, 캐시는 이 NAS의 앱 데이터 폴더에 있으므로 음악 파일을 music 하위 폴더에 넣고 관리 UI에서 /music을 라이브러리로 추가해 스캔을 시작한 뒤 Subsonic 클라이언트를 연결하십시오. 첫 실행 시 설정 도우미가 나타나 관리자 계정을 만들게 됩니다. 처음 만든 사용자가 관리자이며 기본 비밀번호가 없고, 관리자만 다른 사용자를 만들 수 있으며, 데모 계정은 꺼져 있습니다. 트래픽은 암호화되지 않은 HTTP이므로 신뢰할 수 있는 LAN에서만 사용하고 인터넷에 노출하지 마십시오. 주크박스 모드(NAS 자체에서 오디오를 재생)는 오디오 장치가 연결되지 않아 이 컨테이너에서 사용할 수 없습니다. 첫 다운로드 약 39 MB."
+
+[ja-jp]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server は TerraMaster NAS の単一コンテナで動くセルフホスト型の音楽ストリーミングサーバーで、Web UI と Subsonic/OpenSubsonic API はポート 19137（コンテナ内 5082）にあります。公式 epoupon/lms Docker Hub イメージを無改変でパッケージしました（3.84.0、GPL-3.0）。外部データベースはありません。組み込み SQLite データベース、設定、キャッシュはこの NAS のアプリデータフォルダ内にあります。音楽ファイルを music サブフォルダに入れ、管理 UI で /music をライブラリとして追加してスキャンを開始し、任意の Subsonic クライアントを接続してください。初回起動時はセットアップアシスタントが表示され、管理者アカウントを作成します。最初に作成したユーザーが管理者で、既定のパスワードはなく、管理者のみが他のユーザーを作成でき、デモアカウントは無効です。通信は平文 HTTP のため、信頼できる LAN でのみ使い、インターネットに公開しないでください。ジュークボックスモード（NAS 本体での音声再生）はオーディオデバイスが接続されていないため、このコンテナでは利用できません。初回ダウンロード約 39 MB。"
+
+[de-de]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server ist ein selbst gehosteter Musik-Streaming-Server in einem Container auf Ihrem TerraMaster NAS, Weboberfläche und Subsonic/OpenSubsonic API auf Port 19137 (5082 im Container). Unverändert aus dem offiziellen epoupon/lms Docker Hub Image paketiert (3.84.0; GPL-3.0). Keine externe Datenbank: Die eingebettete SQLite-Datenbank, Einstellungen und Cache liegen im App-Datenordner auf diesem NAS; legen Sie Musikdateien in den music-Unterordner, fügen Sie /music in der Admin-Oberfläche als Bibliothek hinzu und starten Sie einen Scan, dann verbinden Sie einen beliebigen Subsonic-Client. Beim ersten Start erscheint ein Einrichtungsassistent, in dem Sie das Administratorkonto anlegen; der zuerst erstellte Benutzer ist der Admin, es gibt kein Standardpasswort, nur der Admin kann weitere Benutzer anlegen, und das Demokonto ist aus. Der Verkehr ist unverschlüsseltes HTTP, nur im vertrauenswürdigen LAN verwenden und niemals dem Internet aussetzen. Der Jukebox-Modus (Wiedergabe auf dem NAS selbst) ist in diesem Container nicht verfügbar, da kein Audiogerät angeschlossen ist. Erster Download etwa 39 MB."
+
+[fr-fr]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server est un serveur de streaming musical auto-hébergé dans un seul conteneur sur votre NAS TerraMaster, interface Web et API Subsonic/OpenSubsonic sur le port 19137 (5082 dans le conteneur). Empaqueté sans modification depuis l'image officielle epoupon/lms de Docker Hub (3.84.0 ; GPL-3.0). Aucune base de données externe : la base SQLite intégrée, les réglages et le cache vivent dans le dossier de données de l'application sur ce NAS ; mettez les fichiers musicaux dans son sous-dossier music, ajoutez /music comme bibliothèque dans l'interface d'administration et lancez une analyse, puis connectez n'importe quel client Subsonic. Au premier lancement, un assistant de configuration vous fait créer le compte administrateur ; le premier utilisateur créé est l'admin, il n'y a pas de mot de passe par défaut, seul l'admin peut créer d'autres utilisateurs, et le compte démo est désactivé. Le trafic est en HTTP non chiffré, LAN de confiance uniquement, ne jamais exposer à Internet. Le mode jukebox (lecture audio sur le NAS lui-même) n'est pas disponible dans ce conteneur car aucun périphérique audio n'est branché. Premier téléchargement environ 39 Mo."
+
+[it-it]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server è un server di streaming musicale self-hosted in un singolo container sul tuo NAS TerraMaster, interfaccia Web e API Subsonic/OpenSubsonic sulla porta 19137 (5082 nel container). Pacchettizzato senza modifiche dall'immagine ufficiale epoupon/lms di Docker Hub (3.84.0; GPL-3.0). Nessun database esterno: il database SQLite integrato, le impostazioni e la cache vivono nella cartella dati dell'app su questo NAS; metti i file musicali nella sottocartella music, aggiungi /music come libreria nell'interfaccia di amministrazione e avvia una scansione, poi collega qualsiasi client Subsonic. Al primo avvio compare un assistente di configurazione in cui creare l'account amministratore; il primo utente creato è l'admin, non c'è una password predefinita, solo l'admin può creare altri utenti e l'account demo è disattivato. Il traffico è HTTP non cifrato, solo LAN fidata, non esporlo mai a Internet. La modalità jukebox (riproduzione audio sul NAS stesso) non è disponibile in questo container perché non è collegato alcun dispositivo audio. Primo download circa 39 MB."
+
+[es-es]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server es un servidor de streaming de música autoalojado en un solo contenedor en tu NAS TerraMaster, interfaz Web y API Subsonic/OpenSubsonic en el puerto 19137 (5082 en el contenedor). Empaquetado sin modificar desde la imagen oficial epoupon/lms de Docker Hub (3.84.0; GPL-3.0). Sin base de datos externa: la base SQLite integrada, los ajustes y la caché viven en la carpeta de datos de la aplicación en este NAS; pon los archivos de música en su subcarpeta music, añade /music como biblioteca en la interfaz de administración e inicia un escaneo, y luego conecta cualquier cliente Subsonic. En el primer inicio aparece un asistente de configuración donde creas la cuenta de administrador; el primer usuario creado es el admin, no hay contraseña predeterminada, solo el admin puede crear más usuarios y la cuenta de demostración está desactivada. El tráfico es HTTP sin cifrar, solo LAN de confianza, nunca lo expongas a Internet. El modo jukebox (reproducir audio en el propio NAS) no está disponible en este contenedor porque no hay ningún dispositivo de audio conectado. Primera descarga de unos 39 MB."
+
+[hu-hu]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[pl-pl]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[tr-tr]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[ru-ru]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[pt-pt]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[cs-cz]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[da-dk]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[nl-nl]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[nb-no]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[sv-se]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[el-gr]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[ro-ro]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[th-th]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[vi-vn]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[id-id]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[ar-sa]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."
+
+[he-il]
+name = "LMS Lightweight Music Server"
+auth = "__PUBLISHER__"
+descript = "LMS Lightweight Music Server is a self-hosted music streaming server in one container on your TerraMaster NAS, web UI and Subsonic/OpenSubsonic API on port 19137 (5082 in the container). Packaged unmodified from the official epoupon/lms Docker Hub image (3.84.0; GPL-3.0). No external database: the embedded SQLite database, settings and cache live in the app data folder on this NAS; put music files in its music subfolder, add /music as a library in the admin UI and start a scan, then connect any Subsonic client. First launch shows a setup assistant where you create the administrator account; the first user created is the admin, there is no default password, only the admin can create further users, and the demo account is off. Traffic is plain unencrypted HTTP, trusted LAN only, never expose it to the internet. Jukebox mode (playing audio on the NAS itself) is not available in this container because no audio device is attached. First download about 39 MB."

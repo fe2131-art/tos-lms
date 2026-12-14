@@ -1,0 +1,90 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # LMS (Lightweight Music Server) 3.84.0 is a self-hosted music
+    # streaming server: web UI and Subsonic/OpenSubsonic API, with
+    # a recommendation engine, ReplayGain, transcoding, podcasts,
+    # playlists and lyrics. Packaged unmodified from the upstream
+    # author's official Docker Hub image epoupon/lms:3.84.0,
+    # version-pinned for amd64 and arm64 (verified from the Docker
+    # Hub API), not latest. The image is about 39 MB (amd64) /
+    # 38 MB (arm64). Licence: GPL-3.0 (upstream COPYING bundled
+    # verbatim as upstream-LICENSE.txt). This package is not
+    # affiliated with or endorsed by the upstream project. The
+    # display name "LMS Lightweight Music Server" is used so it is
+    # not confused with the unrelated Logitech Media Server
+    # (LogitechMediaServer) listed on the TerraMaster Community
+    # Place.
+    # One container; all state lives in the one app data folder
+    # below, so no external database or service is needed. The
+    # embedded SQLite database (lms.db), settings and cache live
+    # in /var/lms. Put music files in the music subfolder, add
+    # /music as a library in the admin UI and start a scan, then
+    # connect any Subsonic client.
+    image: epoupon/lms:3.84.0
+    container_name: __APP_ID__
+    restart: unless-stopped
+    # Admin web UI and Subsonic/OpenSubsonic API only (port 5082
+    # inside the container) at <NAS>:19137. First launch shows a
+    # setup assistant where you create the administrator account;
+    # the first user created is the admin, there is no default
+    # password, only the admin can create further users, and the
+    # demo account is off. Traffic is plain unencrypted HTTP;
+    # trusted LAN only, never expose it to the internet. This is
+    # the only published port.
+    ports:
+      - "19137:5082"
+    # App data folder: data holds the SQLite database, settings
+    # and cache (the upstream working directory /var/lms), music
+    # holds your music files (mounted read-only; the admin adds
+    # /music as a library in the web UI). Back the whole folder
+    # up; deleting it deletes the database, accounts and
+    # everything in it.
+    volumes:
+      - /Volume1/DockerAppData/__APP_ID__/data:/var/lms
+      - /Volume1/DockerAppData/__APP_ID__/data/music:/music:ro
+    # Configuration by environment only; no credentials are set
+    # here. LMS reads its defaults from the image's /etc/lms.conf
+    # (listen 0.0.0.0:5082, internal auth backend, demo off,
+    # Subsonic API on). Jukebox mode (playing audio on the NAS
+    # itself) is not used in this container: no audio device is
+    # attached and no PulseAudio socket is mounted, so it simply
+    # stays unavailable.
+    environment:
+      - TZ=${TZ:-Asia/Shanghai}
+      - no_proxy=127.0.0.1,localhost
+    # The upstream image already runs as the unprivileged lms
+    # user: its Dockerfile-release creates system user/group lms
+    # (Alpine adduser -S, uid 100 / gid 100), chowns /var/lms to
+    # it and sets USER lms:lms, and the Docker Hub page says to
+    # run the container using an unprivileged user. This package
+    # keeps that user explicitly: no root, no privileged mode, no
+    # host networking and no devices. The uid/gid were confirmed
+    # from the image's /etc/passwd at launch check time.
+    user: "100:100"
+    # Third-party connection disclosure: by default the server
+    # sends nothing out. Only when a user links an account or an
+    # administrator adds a feed does LMS contact ListenBrainz
+    # (api.listenbrainz.org, scrobbling and listen sync),
+    # Last.fm (ws.audioscrobbler.com, scrobbling), MusicBrainz /
+    # AcousticBrainz (musicbrainz.org / acousticbrainz.org,
+    # metadata lookups) or the podcast RSS feeds and episode
+    # files an administrator adds. No analytics or telemetry, and
+    # no automatic update check. Privacy: accounts (passwords
+    # stored bcrypt-hashed in the SQLite database), listening
+    # history and playlists stay on this NAS; anyone who can read
+    # the app data folder can read them, so keep the LAN trusted
+    # and back the folder up. This is disclosed in the .lang in
+    # all 26 languages.
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5082/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+x-app-meta:
+  web:
+    port: 19137
+    protocol: http
